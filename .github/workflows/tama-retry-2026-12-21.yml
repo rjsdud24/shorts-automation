@@ -1,0 +1,33 @@
+name: Retry Tama private upload - 2026-12-21
+on:
+  push:
+    branches: [main]
+    paths: ['requests/tama-retry-2026-12-21.run']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+jobs:
+  retry-upload:
+    if: github.event.head_commit.message == 'Retry requested Tama private upload 2026-12-21' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Retrieve previously rendered video
+        uses: actions/download-artifact@v4
+        with:
+          name: tama-fun-preview
+          path: inbox
+          run-id: 50628079894
+          github-token: ${{ github.token }}
+      - run: pip install -r requirements.txt
+      - name: Retry private upload once
+        run: python scripts/upload.py --approved
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
