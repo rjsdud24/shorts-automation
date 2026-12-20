@@ -1,0 +1,13 @@
+{
+  "title": "1억원을 1천원권으로 쌓으면?",
+  "script": "1억 원을 천 원짜리 지폐로 바꾸면 몇 장일까요? 정답은 십만 장입니다. 한 장 두께를 0.1밀리미터라고 가정하면 전체 높이는 10미터입니다. 실제 높이는 지폐 상태에 따라 달라집니다.",
+  "terms": [
+    "money counting",
+    "banknotes stack",
+    "building height"
+  ],
+  "description": "지폐 한 장 두께를 0.1mm로 가정한 계산 예시이며 실제 측정값이 아닙니다.",
+  "sources": [],
+  "made_for_kids": false,
+  "contains_synthetic_media": false
+}
