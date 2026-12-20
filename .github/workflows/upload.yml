@@ -1,0 +1,28 @@
+name: Upload reviewed Short (private)
+on:
+  workflow_dispatch:
+    inputs:
+      approved:
+        description: '영상, 출처, 저작권, AI 표시, 시청자 설정 검토 완료'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    if: ${{ inputs.approved }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python scripts/upload.py --approved
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
