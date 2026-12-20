@@ -34,9 +34,17 @@ def draw(i,scene):
     img=Image.new("RGB",(1080,1920),bg)
     d=ImageDraw.Draw(img)
     rect(d,(75,130,1005,1580),"#FFFFFF",r=55)
-    center(d,215,"숫자로 보는 대한민국",42,ink)
-    center(d,320,head,60,"#202535")
-    if kind=="money":
+    center(d,210,"숫자로 보는 대한민국",32,ink)
+    if i==0:
+        rect(d,(120,430,960,790),bg,r=55)
+        center(d,610,num,190,ink,max_width=790)
+        center(d,950,head,76,"#202535")
+        center(d,1080,sub,45,"#303849",reg=True)
+    else:
+        center(d,320,head,58,"#202535")
+    if i==0:
+        pass
+    elif kind=="money":
         for j in range(3):
             x=255+j*80;y=450+j*65
             rect(d,(x,y,x+400,y+190),bg,ink,r=25)
@@ -91,15 +99,13 @@ def draw(i,scene):
     else:
         rect(d,(335,435,745,805),bg,ink,r=55,width=6)
         d.line((420,625,500,705,660,535),fill=ink,width=25,joint="curve")
-    center(d,965,num,132,ink)
-    center(d,1100,sub,49,"#303849")
-    rect(d,(125,1260,955,1450),bg,r=35)
-    center(d,1320,"출처",33,ink,reg=True)
-    center(d,1390,story["source"],39,ink,reg=True)
+    if i!=0:
+        center(d,965,num,142,ink)
+        center(d,1100,sub,44,"#303849")
+    center(d,1450,"출처: "+story["source"],29,"#50596A",reg=True)
     for j in range(len(scenes)):
         x=140+j*(800//len(scenes))
         rect(d,(x,1640,x+(800//len(scenes))-16,1660),ink if j<=i else "#FFFFFF",r=10)
-    center(d,1720,f"{i+1:02d} / {len(scenes):02d}",35,ink)
     file=tmp/f"{i:02d}.png"
     img.save(file)
     return file
