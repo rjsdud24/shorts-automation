@@ -1,0 +1,53 @@
+name: Four Economic News Shorts - 2026-12-20
+on:
+  push:
+    branches: [main]
+    paths: ['requests/news-2026-12-20.run']
+  workflow_dispatch:
+    inputs:
+      upload_private:
+        description: '네 편을 유튜브에 비공개 업로드 (이미 올라간 영상이 없는지 먼저 확인)'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: news-batch-2026-12-20
+  cancel-in-progress: false
+jobs:
+  render-upload:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Run approved four news shorts privately 2026-12-20' && github.run_attempt == 1))
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        story: [grant, coffee, thai, chips]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+          pip install -r requirements.txt Pillow edge-tts gTTS
+      - name: Render original Korean news short
+        run: python scripts/news_batch.py "${{ matrix.story }}"
+      - name: Save preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-${{ matrix.story }}-preview
+          path: |
+            inbox/video.mp4
+            inbox/metadata.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Upload privately
+        if: github.event_name == 'push' || inputs.upload_private
+        run: python scripts/upload.py --approved
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
