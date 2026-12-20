@@ -1,0 +1,8 @@
+client_secrets.json
+youtube_token.json
+.env
+config.toml
+__pycache__/
+.venv/
+inbox/*
+!inbox/.gitkeep
