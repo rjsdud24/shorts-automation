@@ -1,0 +1,42 @@
+name: China AI semiconductor news short
+on:
+  push:
+    branches: [main]
+    paths: ['requests/china-ai-short-2026-12-22.run']
+permissions:
+  contents: read
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+jobs:
+  render-upload:
+    if: github.event.head_commit.message == 'Run requested China AI news short once privately' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install renderer and audio dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg fonts-noto-cjk
+          pip install -r requirements.txt Pillow numpy edge-tts gTTS
+      - name: Render original illustrative 3D scenes
+        run: blender -b -t 4 --python-exit-code 1 --python scripts/china_ai_visuals.py
+      - name: Render and validate vertical narrated video
+        run: python scripts/china_ai_short.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: china-ai-short-preview
+          path: |
+            inbox/video.mp4
+            inbox/metadata.json
+            china-ai-scenes/frame-*.png
+          retention-days: 7
+          if-no-files-found: error
+      - name: Attempt existing private YouTube upload once
+        run: python scripts/upload.py --approved
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
