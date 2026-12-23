@@ -1,0 +1,158 @@
+{
+  "gpu": {
+    "title": "엔비디아 GPU도 빌려 쓰는 시대? #Shorts",
+    "source": "NVIDIA DGX Cloud Lepton",
+    "links": [
+      "https://www.nvidia.com/en-us/data-center/dgx-cloud-lepton/",
+      "https://docs.nvidia.com/dgx-cloud/lepton/get-started/index.html"
+    ],
+    "scenes": [
+      {
+        "headline": "엔비디아 GPU",
+        "highlight": "월세 시대?",
+        "narration": "엔비디아 GPU도 빌려 쓰는 시대?",
+        "visual": "Dramatic green-lit server rack and a cloud rental concept"
+      },
+      {
+        "headline": "비싼 장비 대신",
+        "highlight": "클라우드",
+        "narration": "AI를 만들려면 대규모 연산 장비가 필요합니다.",
+        "visual": "Close-up of expensive-looking accelerator server hardware in an industrial data center"
+      },
+      {
+        "headline": "DGX Cloud",
+        "highlight": "Lepton",
+        "narration": "엔비디아는 클라우드 렙톤으로 여러 GPU 공급자를 연결합니다.",
+        "visual": "Realistic data center control room with multiple connected server aisles"
+      },
+      {
+        "headline": "필요한 연산을",
+        "highlight": "원격으로",
+        "narration": "기업은 직접 서버를 사지 않고도 원격 연산 자원을 이용할 수 있죠.",
+        "visual": "Small engineering team working on laptops in a modern office"
+      },
+      {
+        "headline": "사용 기간에 따라",
+        "highlight": "비용 달라진다",
+        "narration": "다만 이용료는 공급자와 장비, 사용 기간에 따라 달라집니다.",
+        "visual": "Analyst studying abstract usage and cost graphs on a monitor, no numbers or text"
+      },
+      {
+        "headline": "장기 사용이라면",
+        "highlight": "직접 구매?",
+        "narration": "장기간 쓰는 경우에는 직접 구매 비용과도 비교해야 합니다.",
+        "visual": "Two different physical settings, server room and cloud operations office"
+      },
+      {
+        "headline": "빌릴까?",
+        "highlight": "직접 살까?",
+        "narration": "여러분이라면 GPU를 빌리겠어요, 직접 사겠어요?",
+        "visual": "Cinematic server corridor with converging paths"
+      }
+    ]
+  },
+  "space": {
+    "title": "엔비디아와 스페이스X, AI 데이터센터를 우주로? #Shorts",
+    "source": "NVIDIA 공식 뉴스룸",
+    "links": [
+      "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+      "https://www.nvidia.com/en-us/edge-computing/space-computing/"
+    ],
+    "scenes": [
+      {
+        "headline": "AI 데이터센터가",
+        "highlight": "우주로?",
+        "narration": "AI 데이터센터가 우주로 간다고요?",
+        "visual": "Plausible conceptual orbital computing satellite above the curved Earth, dramatic sunlight, broad solar panels and thermal radiators"
+      },
+      {
+        "headline": "엔비디아 ×",
+        "highlight": "스페이스X",
+        "narration": "엔비디아와 스페이스엑스가 우주용 컴퓨팅 플랫폼을 발표했습니다.",
+        "visual": "Conceptual satellite engineering assembly facility, technicians inspecting hardware"
+      },
+      {
+        "headline": "태양광으로",
+        "highlight": "전력 공급",
+        "narration": "계획은 태양광으로 전력을 공급하는 궤도 컴퓨팅 시스템입니다.",
+        "visual": "Large spacecraft solar arrays illuminated by the sun in low Earth orbit"
+      },
+      {
+        "headline": "위성 데이터를",
+        "highlight": "우주에서 분석",
+        "narration": "위성 데이터를 지상에 보내기 전에 직접 분석하는 활용도 기대됩니다.",
+        "visual": "Earth observation satellite above clouds and coastline, conceptual illustration"
+      },
+      {
+        "headline": "진공에서는",
+        "highlight": "열 배출이 관건",
+        "narration": "하지만 진공에서는 열을 밖으로 내보내는 설계가 중요합니다.",
+        "visual": "Physically plausible flat thermal radiator panels on satellite, no exposed cooling fans"
+      },
+      {
+        "headline": "발사 비용과",
+        "highlight": "장비 신뢰성",
+        "narration": "발사 비용과 장비의 신뢰성도 해결해야 할 문제입니다.",
+        "visual": "Commercial rocket on launch pad with spacecraft hardware concept, no real event"
+      },
+      {
+        "headline": "상용화까지",
+        "highlight": "얼마나 걸릴까?",
+        "narration": "발표된 계획이지 이미 완성된 우주 데이터센터는 아닙니다. 가능할까요?",
+        "visual": "Conceptual satellite silhouette against Earth sunrise"
+      }
+    ]
+  },
+  "china": {
+    "title": "미국은 왜 중국에 엔비디아 칩 수출을 제한할까? #Shorts",
+    "source": "미국 상무부 BIS · NVIDIA",
+    "links": [
+      "https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china",
+      "https://www.nvidia.com/en-us/data-center/dgx-cloud-lepton/"
+    ],
+    "scenes": [
+      {
+        "headline": "중국이 원하는",
+        "highlight": "엔비디아 칩",
+        "narration": "미국은 왜 중국에 엔비디아 칩 수출을 제한할까요?",
+        "visual": "Advanced semiconductor macro with US and Chinese flag motifs, neutral documentary concept"
+      },
+      {
+        "headline": "AI 연산의",
+        "highlight": "핵심 장비",
+        "narration": "고성능 GPU는 대규모 AI 학습과 추론에 활용됩니다.",
+        "visual": "AI accelerator hardware in server racks, cinematic macro"
+      },
+      {
+        "headline": "미국 정부의",
+        "highlight": "안보 우려",
+        "narration": "미국 정부는 첨단 연산 기술의 안보상 위험을 규제 이유로 설명합니다.",
+        "visual": "Neutral image of Washington government office exterior and shipping containers"
+      },
+      {
+        "headline": "모든 칩이",
+        "highlight": "금지는 아니다",
+        "narration": "하지만 모든 엔비디아 제품이 일률적으로 금지된 것은 아닙니다.",
+        "visual": "Multiple generic semiconductor packages on a laboratory workbench"
+      },
+      {
+        "headline": "H200 등",
+        "highlight": "개별 심사",
+        "narration": "미 상무부는 H200 등 일부 칩의 수출 신청을 조건부 개별 심사한다고 발표했습니다.",
+        "visual": "Neutral conceptual export compliance desk, generic documents with no legible text"
+      },
+      {
+        "headline": "중국도",
+        "highlight": "자체 기술 개발",
+        "narration": "중국 역시 자체 반도체 기술을 개발하며 경쟁하고 있습니다.",
+        "visual": "Chinese semiconductor cleanroom, generic engineers handling wafer"
+      },
+      {
+        "headline": "AI 경쟁의",
+        "highlight": "다음 단계는?",
+        "narration": "앞으로 자체 칩과 소프트웨어 생태계가 경쟁에 어떤 영향을 줄까요?",
+        "visual": "Balanced view of two chip packages in a laboratory"
+      }
+    ]
+  }
+}
