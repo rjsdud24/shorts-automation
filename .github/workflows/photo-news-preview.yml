@@ -1,14 +1,14 @@
-name: Photo-style News Shorts (preview)
+name: Photo-style News Shorts (free assets preview)
 on:
   workflow_dispatch:
     inputs:
       story:
-        description: 'Preview topic (all = three videos)'
+        description: 'Preview topic'
         type: choice
         options: [gpu, space, china, all]
         default: all
-      confirm_image_cost:
-        description: 'Confirm image API usage and potential charges (7 images per topic)'
+      confirm_free_storage:
+        description: 'Confirm available free artifact storage; do not run if charges may occur'
         type: boolean
         required: true
         default: false
@@ -19,22 +19,23 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render:
-    if: github.ref == 'refs/heads/main' && inputs.confirm_image_cost
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private && inputs.confirm_free_storage
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Check supplied image ZIP
+        run: test -f photo-shorts-assets.zip || { echo "Upload photo-shorts-assets.zip to the repository root first"; exit 1; }
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install
+      - name: Install free rendering tools
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-cjk
           pip install Pillow edge-tts gTTS
       - name: Validate and render
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           STORY: ${{ inputs.story }}
         run: |
           python -m py_compile scripts/photo_news_short.py
@@ -46,7 +47,6 @@ jobs:
           for topic in $topics; do
             python scripts/photo_news_short.py "$topic" --validate-only
           done
-          test -n "$OPENAI_API_KEY" || { echo "Image API key missing; no video generated"; exit 1; }
           for topic in $topics; do
             python scripts/photo_news_short.py "$topic" --out "previews/$topic"
           done
@@ -57,5 +57,5 @@ jobs:
           path: |
             previews/*/video.mp4
             previews/*/metadata.json
-          retention-days: 3
+          retention-days: 1
           if-no-files-found: error

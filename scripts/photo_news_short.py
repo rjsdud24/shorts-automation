@@ -1,5 +1,5 @@
 """Reusable, source-backed photo-style Shorts renderer (preview only)."""
-import argparse, asyncio, base64, hashlib, json, math, os, pathlib, subprocess, urllib.request, wave
+import argparse, asyncio, io, json, math, pathlib, subprocess, wave, zipfile
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 W,H=720,1280
@@ -23,25 +23,16 @@ def fit(draw,text,limit,size,font=FONT):
 def centered(draw,text,y,size,color,limit=600,stroke=0):
     f=fit(draw,text,limit,size)
     draw.text((345,y),text,font=f,fill=color,anchor="mm",stroke_width=stroke,stroke_fill="#080D14")
-def image_for(scene,cache,key,model,quality):
-    prompt=("Photorealistic editorial concept illustration, vertical portrait, dramatic realistic lighting, "
-            "clean crisp detail, dark blue and subtle green accents. Subject in middle and lower-middle, "
-            "top quarter dark and uncluttered for headline. No text, typography, prices, charts with data, "
-            "logos or watermark. Not a documentary photo of an actual event. "+scene["visual"])
-    name=hashlib.sha256((model+quality+prompt).encode()).hexdigest()[:24]+".png"
-    path=cache/name
-    if not path.exists():
-        if not key:raise RuntimeError("OPENAI_API_KEY is required for uncached images; no substitute image will be used")
-        body=json.dumps({"model":model,"prompt":prompt,"size":"1024x1536","quality":quality,"n":1}).encode()
-        req=urllib.request.Request("https://api.openai.com/v1/images/generations",data=body,headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
-        with urllib.request.urlopen(req,timeout=240) as response:
-            result=json.load(response)
-        raw=base64.b64decode(result["data"][0]["b64_json"])
-        temp=path.with_suffix(".tmp")
-        temp.write_bytes(raw)
-        with Image.open(temp) as img:img.verify()
-        temp.replace(path)
-    return Image.open(path).convert("RGB")
+def image_for(assets,topic,i):
+    name=f"{topic}-{i+1:02d}.jpg"
+    with zipfile.ZipFile(assets) as z:
+        info=z.getinfo(name)
+        if info.file_size>8*1024*1024:raise ValueError("Image exceeds size limit: "+name)
+        data=z.read(info)
+    with Image.open(io.BytesIO(data)) as img:
+        if img.format not in ("JPEG","PNG") or img.width*img.height>12000000:
+            raise ValueError("Invalid asset: "+name)
+        return img.convert("RGB")
 
 def frame(photo,scene,i,n,source,path):
     photo=ImageOps.fit(photo,(W,H),method=Image.Resampling.LANCZOS,centering=(.5,.5))
@@ -101,10 +92,9 @@ def music(path,duration):
     with wave.open(str(path),"wb") as f:
         f.setnchannels(1);f.setsampwidth(2);f.setframerate(sr);f.writeframes(data)
 
-async def render(story,out,cache,model,quality):
-    out.mkdir(parents=True,exist_ok=True);cache.mkdir(parents=True,exist_ok=True)
+async def render(story,out,assets,topic):
+    out.mkdir(parents=True,exist_ok=True)
     work=out/"work";work.mkdir(exist_ok=True)
-    key=os.getenv("OPENAI_API_KEY","")
     parts=[]
     for i,s in enumerate(story["scenes"]):
         audio=work/f"{i:02}.mp3"; still=work/f"{i:02}.png"; part=work/f"{i:02}.mp4"
@@ -113,7 +103,7 @@ async def render(story,out,cache,model,quality):
         target= min(2.9,max(2.0,d+.06)) if i==0 else max(2.4,d+.08)
         factor=max(1,d/max(.1,target-.06))
         if factor>1.4 or target>6.0:raise ValueError("Narration too long; split or shorten scene "+str(i+1))
-        photo=image_for(s,cache,key,model,quality)
+        photo=image_for(assets,topic,i)
         frame(photo,s,i,len(story["scenes"]),story["source"],still)
         ff("-loop","1","-framerate","30","-i",str(still),"-i",str(audio),"-af",f"atempo={factor:.5f},apad","-t",f"{target:.3f}","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-ac","2",str(part))
         parts.append(part)
@@ -132,7 +122,7 @@ async def render(story,out,cache,model,quality):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("story");p.add_argument("--content",default="content/nvidia-photo-shorts.json");p.add_argument("--out",default="inbox");p.add_argument("--cache",default="photo-cache")
+    p.add_argument("story");p.add_argument("--content",default="content/nvidia-photo-shorts.json");p.add_argument("--out",default="inbox");p.add_argument("--assets",default="photo-shorts-assets.zip")
     p.add_argument("--validate-only",action="store_true")
     args=p.parse_args()
     stories=json.loads(pathlib.Path(args.content).read_text(encoding="utf-8"))
@@ -140,7 +130,10 @@ def main():
     assert 6<=len(story["scenes"])<=10 and story["links"] and all(x.startswith("https://") for x in story["links"])
     for scene in story["scenes"]:
         assert all(isinstance(scene[k],str) and scene[k].strip() for k in ("headline","highlight","narration","visual"))
+    assets=pathlib.Path(args.assets)
+    if not assets.is_file():raise SystemExit("Missing photo-shorts-assets.zip; no video or upload performed")
+    for i in range(len(story["scenes"])):image_for(assets,args.story,i)
     if args.validate_only:
-        print("Content schema OK");return
-    asyncio.run(render(story,pathlib.Path(args.out),pathlib.Path(args.cache),os.getenv("OPENAI_IMAGE_MODEL","gpt-image-1"),"medium"))
+        print("Content and all supplied images validated");return
+    asyncio.run(render(story,pathlib.Path(args.out),assets,args.story))
 if __name__=="__main__":main()

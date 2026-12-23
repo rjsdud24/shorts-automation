@@ -3,7 +3,7 @@
     "title": "엔비디아 GPU도 빌려 쓰는 시대? #Shorts",
     "source": "NVIDIA DGX Cloud Lepton",
     "links": [
-      "https://www.nvidia.com/en-us/data-center/dgx-cloud-lepton/",
+      "https://www.nvidia.com/ko-kr/data-center/dgx-cloud-lepton/",
       "https://docs.nvidia.com/dgx-cloud/lepton/get-started/index.html"
     ],
     "scenes": [
@@ -55,7 +55,7 @@
     "title": "엔비디아와 스페이스X, AI 데이터센터를 우주로? #Shorts",
     "source": "NVIDIA 공식 뉴스룸",
     "links": [
-      "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+      "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/default.aspx",
       "https://www.nvidia.com/en-us/edge-computing/space-computing/"
     ],
     "scenes": [
@@ -68,7 +68,7 @@
       {
         "headline": "엔비디아 ×",
         "highlight": "스페이스X",
-        "narration": "엔비디아와 스페이스엑스가 우주용 컴퓨팅 플랫폼을 발표했습니다.",
+        "narration": "12월 1일, 엔비디아와 스페이스엑스가 우주용 컴퓨팅 플랫폼을 발표했습니다.",
         "visual": "Conceptual satellite engineering assembly facility, technicians inspecting hardware"
       },
       {
@@ -98,7 +98,7 @@
       {
         "headline": "상용화까지",
         "highlight": "얼마나 걸릴까?",
-        "narration": "발표된 계획이지 이미 완성된 우주 데이터센터는 아닙니다. 가능할까요?",
+        "narration": "발표된 계획이지 완성된 우주 데이터센터는 아닙니다. 가능할까요?",
         "visual": "Conceptual satellite silhouette against Earth sunrise"
       }
     ]
@@ -108,7 +108,7 @@
     "source": "미국 상무부 BIS · NVIDIA",
     "links": [
       "https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china",
-      "https://www.nvidia.com/en-us/data-center/dgx-cloud-lepton/"
+      "https://www.govinfo.gov/app/details/FR-2026-01-15/2026-00789"
     ],
     "scenes": [
       {
@@ -138,7 +138,7 @@
       {
         "headline": "H200 등",
         "highlight": "개별 심사",
-        "narration": "미 상무부는 H200 등 일부 칩의 수출 신청을 조건부 개별 심사한다고 발표했습니다.",
+        "narration": "2026년 1월 미국은 H200 등 일부 칩을 조건부 개별 심사한다고 발표했습니다.",
         "visual": "Neutral conceptual export compliance desk, generic documents with no legible text"
       },
       {

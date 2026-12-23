@@ -1,9 +1,7 @@
-# 실사풍 뉴스 쇼츠 (재사용 가능)
-기존 업로드 워크플로는 변경하지 않습니다. 새 워크플로는 영상과 메타데이터를 검토용으로만 제작합니다. 공개 게시하지 않습니다.
-
-- content/nvidia-photo-shorts.json: 출처, 제목, 문장별 내레이션, 큰 제목/강조 단어, 이미지 프롬프트.
-- scripts/photo_news_short.py: 장면당 별개 실사풍 AI 이미지, 한국어 자막 합성, 첫 장면 3초 이내, TTS +20%, 장면 간 약 0.08초 여유, 줌/전환 공백 없음, 원본 합성 배경음, 720×1280 MP4.
-- Actions → Photo-style News Shorts (preview) → Run workflow. 주제 선택, 이미지 API 비용 확인 체크. 기존의 허용된 API 키가 GitHub Actions Secret OPENAI_API_KEY로 설정되어 있어야 합니다. API 이용료는 ChatGPT 구독과 별도입니다. API 모델 기본값 gpt-image-1; 접근 가능 모델에 맞춰 OPENAI_IMAGE_MODEL 환경변수를 수정할 수 있습니다.
-- 각 주제 7장, all은 21장. 실행 전 출처 및 시점 재검토. 완료 후 artifact를 확인하고 기존 검토 후 비공개 업로드 절차를 따릅니다. 감독 계정 등에서 업로드 제한이 있으면 우회하지 않습니다.
-- 새 주제는 같은 JSON 스키마로 입력하고 --content 옵션으로 렌더링합니다. 자동 뉴스 수집/사실 검증은 구현하지 않았습니다.
-- API 응답 및 TTS/FFmpeg 종단간 실동작은 실제 실행에서 확인해야 합니다. 실패 시 허위 영상이나 대체 이미지로 게시하지 않습니다.
+# 추가 유료 API 없는 실사풍 쇼츠
+이미지 생성 API 및 API 키를 사용하지 않습니다. ChatGPT에서 생성한 이미지 파일을 ZIP으로 제공하고 렌더러는 해당 파일만 읽습니다. 누락 시 중단합니다. 다른 주제 역시 이미지/대본을 별도로 준비해야 합니다.
+1. ChatGPT에서 제공받은 photo-shorts-assets.zip을 저장소 루트에 업로드합니다. 공개 저장소이므로 공개해도 괜찮은 이미지 파일만 넣습니다. ZIP 내부 파일명은 gpu-01.jpg ~ gpu-07.jpg, space-01.jpg ~ space-07.jpg, china-01.jpg ~ china-07.jpg입니다.
+2. Actions → Photo-style News Shorts (free assets preview) → Run workflow. 공개 저장소 표준 ubuntu-latest 러너만 허용합니다. 무료 artifact 저장 공간이 남아 있음을 확인한 경우에만 confirm_free_storage 체크. 추가 비용 가능성이 있으면 실행하지 않습니다.
+3. 결과 artifact를 확인합니다. 기존 업로드 절차(README)를 통해 검토된 video.mp4 및 metadata.json을 inbox에 넣고 비공개 업로드할 수 있습니다. 자동 공개 게시하지 않습니다. 중복 업로드 여부 확인, 허용된 계정만 사용, 감독 계정 제한 우회 금지.
+4. 로컬에서 동일하게 python scripts/photo_news_short.py gpu --assets photo-shorts-assets.zip --out previews/gpu 를 실행할 수 있습니다(FFmpeg, Noto CJK, Pillow, edge-tts/gTTS 필요). 무료 음성 서비스의 이용 가능성은 보장되지 않습니다. 유료 음성 서비스로 자동 전환하지 않습니다.
+5. 출처 날짜와 영상의 이미지/자막/음성을 검토합니다. AI 생성 이미지는 실제 현장 사진이 아닙니다. 현재 소스는 자동 뉴스 수집이나 자동 사실 검증을 하지 않습니다.
